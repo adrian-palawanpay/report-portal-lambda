@@ -5,13 +5,37 @@
 
 declare module "sst" {
   export interface Resource {
+    "AWS_REGION": {
+      "type": "sst.sst.Secret"
+      "value": string
+    }
     "DateRangeBucket": {
       "name": string
       "type": "sst.aws.Bucket"
     }
-    "MyQueue": {
+    "EmailDLQ": {
       "type": "sst.aws.Queue"
       "url": string
+    }
+    "EmailQueue": {
+      "type": "sst.aws.Queue"
+      "url": string
+    }
+    "EmailTopic": {
+      "arn": string
+      "type": "sst.aws.SnsTopic"
+    }
+    "FROM_EMAIL": {
+      "type": "sst.sst.Secret"
+      "value": string
+    }
+    "GeneratingSheetsApi": {
+      "type": "sst.aws.ApiGatewayV2"
+      "url": string
+    }
+    "JWT_SECRET": {
+      "type": "sst.sst.Secret"
+      "value": string
     }
     "REDSHIFT_DATABASE": {
       "type": "sst.sst.Secret"
@@ -33,8 +57,12 @@ declare module "sst" {
       "type": "sst.sst.Secret"
       "value": string
     }
-    "generating-sheets": {
-      "type": "sst.aws.ApiGatewayV2"
+    "ReportDLQ": {
+      "type": "sst.aws.Queue"
+      "url": string
+    }
+    "ReportQueue": {
+      "type": "sst.aws.Queue"
       "url": string
     }
   }

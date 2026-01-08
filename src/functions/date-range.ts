@@ -1,6 +1,5 @@
 import { Context } from "hono";
 import { Pool } from "pg";
-import dayjs from "dayjs";
 
 const pool = new Pool({
   user: process.env.REDSHIFT_USERNAME,
